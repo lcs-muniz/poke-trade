@@ -45,6 +45,11 @@ Usuario.init(
     defaultScope: {
       attributes: { exclude: ['senha'] }
     },
+    scopes: {
+      comSenha: {
+        attributes: { include: ['senha'] }
+      }
+    },
     hooks: {
       beforeSave: async (usuario) => {
         if (usuario.changed('senha') && usuario.senha) {
