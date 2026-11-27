@@ -1,5 +1,6 @@
 # Configuration files
 backend/.env
+frontend/.env
 
 # Logs
 logs
