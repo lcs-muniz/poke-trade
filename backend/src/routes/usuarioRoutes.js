@@ -5,6 +5,50 @@ const { autenticar } = require('../middlewares/authMiddleware');
 
 /**
  * @openapi
+ * components:
+ *   schemas:
+ *     EstadoUF:
+ *       type: string
+ *       enum: ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO']
+ *     CriarUsuarioInput:
+ *       type: object
+ *       required: [nome, email]
+ *       properties:
+ *         nome:
+ *           type: string
+ *           example: "Vinicius Genio"
+ *         email:
+ *           type: string
+ *           example: "vini@genio.com"
+ *         senha:
+ *           type: string
+ *           example: "senha123"
+ *         cidade:
+ *           type: string
+ *           example: "Paranaguá"
+ *         estado_uf:
+ *           $ref: '#/components/schemas/EstadoUF'
+ *         contato:
+ *           type: string
+ *           example: "41999999999"
+ *         google_id:
+ *           type: string
+ *           example: "10987654321"
+ *     AtualizarUsuarioInput:
+ *       type: object
+ *       properties:
+ *         contato:
+ *           type: string
+ *           example: "41999998888"
+ *         cidade:
+ *           type: string
+ *           example: "Curitiba"
+ *         estado_uf:
+ *           $ref: '#/components/schemas/EstadoUF'
+ */
+
+/**
+ * @openapi
  * /usuarios:
  *   get:
  *     summary: Lista todos os usuários cadastrados
@@ -24,15 +68,12 @@ router.get('/', usuarioController.buscarUsuarios);
  *     requestBody:
  *       required: true
  *       content:
+ *         application/x-www-form-urlencoded:
+ *           schema:
+ *             $ref: '#/components/schemas/CriarUsuarioInput'
  *         application/json:
  *           schema:
- *             type: object
- *             required: [nome, email]
- *             properties:
- *               nome: { type: string, example: "Vinicius Genio" }
- *               email: { type: string, example: "veni@genio.com" }
- *               contato: { type: string, example: "41999999999" }
- *               google_id: { type: string, example: "10987654321" }
+ *             $ref: '#/components/schemas/CriarUsuarioInput'
  *     responses:
  *       201:
  *         description: Usuário cadastrado com sucesso
@@ -40,30 +81,6 @@ router.get('/', usuarioController.buscarUsuarios);
  *         description: Dados inválidos ou e-mail já cadastrado
  */
 router.post('/', usuarioController.criarUsuario);
-
-/**
- * @openapi
- * /usuarios/contato:
- *   patch:
- *     summary: Atualiza o WhatsApp ou Instagram de contato do usuário
- *     tags: [Usuários]
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             required: [usuario_id, contato]
- *             properties:
- *               usuario_id: { type: integer, example: 1 }
- *               contato: { type: string, example: "41988887777" }
- *     responses:
- *       200:
- *         description: Contato atualizado com sucesso
- *       404:
- *         description: Usuário não encontrado
- */
-router.patch('/contato', usuarioController.atualizarContato);
 
 /**
  * @openapi
@@ -88,7 +105,7 @@ router.get('/:id', usuarioController.buscarUsuarioPorId);
  * @openapi
  * /usuarios/{id}:
  *   patch:
- *     summary: Atualiza os dados de um usuário
+ *     summary: Atualiza os dados de perfil do próprio usuário
  *     tags: [Usuários]
  *     security: [{ bearerAuth: [] }]
  *     parameters:
@@ -99,17 +116,21 @@ router.get('/:id', usuarioController.buscarUsuarioPorId);
  *     requestBody:
  *       required: true
  *       content:
+ *         application/x-www-form-urlencoded:
+ *           schema:
+ *             $ref: '#/components/schemas/AtualizarUsuarioInput'
  *         application/json:
  *           schema:
- *             type: object
- *             properties:
- *               nome: { type: string, example: "Genio Atualizado" }
- *               contato: { type: string, example: "41999998888" }
+ *             $ref: '#/components/schemas/AtualizarUsuarioInput'
  *     responses:
  *       200:
  *         description: Usuário atualizado com sucesso
+ *       400:
+ *         description: UF inválida
  *       401:
  *         description: Token não enviado ou inválido
+ *       403:
+ *         description: Você só pode editar o seu próprio perfil
  *       404:
  *         description: Usuário não encontrado
  */
@@ -119,7 +140,7 @@ router.patch('/:id', autenticar, usuarioController.atualizarUsuario);
  * @openapi
  * /usuarios/{id}:
  *   delete:
- *     summary: Remove um usuário pelo ID
+ *     summary: Remove a própria conta de usuário
  *     tags: [Usuários]
  *     security: [{ bearerAuth: [] }]
  *     parameters:
@@ -132,6 +153,8 @@ router.patch('/:id', autenticar, usuarioController.atualizarUsuario);
  *         description: Usuário removido com sucesso
  *       401:
  *         description: Token não enviado ou inválido
+ *       403:
+ *         description: Você só pode remover a sua própria conta
  *       404:
  *         description: Usuário não encontrado
  */
