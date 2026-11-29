@@ -1,13 +1,22 @@
+const Carta = require('../models/Carta');
 const cartaService = require('../services/cartaService');
+const pokemonApiService = require('../services/pokemonApiService');
+const { responderComErro } = require('../utils/errorHandler');
+
+const listarOpcoes = (req, res) => {
+    return res.status(200).json({
+        estados: Carta.ESTADOS_CARTA,
+        tipos_negociacao: Carta.TIPOS_NEGOCIACAO
+    });
+};
 
 const buscarCartas = async (req, res) => {
     try {
-        const { nome, estado } = req.query;
-        const cartas = await cartaService.obterTodasCartas({ nome, estado });
+        const { nome, estado, cidade, uf, tipo_negociacao } = req.query;
+        const cartas = await cartaService.obterTodasCartas({ nome, estado, cidade, uf, tipo_negociacao });
         return res.status(200).json({ data: cartas });
     } catch (error) {
-        console.error('Erro ao buscar cartas:', error);
-        return res.status(500).json({ erro: 'Erro interno ao buscar cartas.' });
+        return responderComErro(res, error, 'Erro interno ao buscar cartas.');
     }
 };
 
@@ -17,22 +26,16 @@ const buscarMinhasCartas = async (req, res) => {
         const cartas = await cartaService.obterCartasPorUsuario(idUsuario);
         return res.status(200).json({ data: cartas });
     } catch (error) {
-        console.error('Erro ao buscar minhas cartas:', error);
-        return res.status(500).json({ erro: 'Erro interno ao buscar cartas do usuário.' });
+        return responderComErro(res, error, 'Erro interno ao buscar cartas do usuário.');
     }
 };
 
 const buscarCartaPorId = async (req, res) => {
-    const { id } = req.params;
     try {
-        const carta = await cartaService.buscarCartaPorId(id);
-        if (!carta) {
-            return res.status(404).json({ erro: 'Carta não encontrada.' });
-        }
+        const carta = await cartaService.buscarCartaPorId(req.params.id);
         return res.status(200).json(carta);
     } catch (error) {
-        console.error('Erro ao buscar carta por ID:', error);
-        return res.status(500).json({ erro: 'Erro interno ao buscar carta.' });
+        return responderComErro(res, error, 'Erro interno ao buscar carta.');
     }
 };
 
@@ -46,60 +49,55 @@ const criarCarta = async (req, res) => {
         const novaCarta = await cartaService.criarCarta(dadosCarta);
         return res.status(201).json(novaCarta);
     } catch (error) {
-        console.error('Erro ao criar carta:', error);
-        return res.status(400).json({ erro: 'Erro ao cadastrar carta. Verifique os dados.' });
+        return responderComErro(res, error, 'Erro interno ao cadastrar carta.');
     }
 };
 
 const atualizarCarta = async (req, res) => {
-    const { id } = req.params;
-    const dadosAtualizados = req.body;
     try {
-        const carta = await cartaService.atualizarCarta(id, dadosAtualizados);
-        if (!carta) {
-            return res.status(404).json({ erro: 'Carta não encontrada.' });
-        }
+        const carta = await cartaService.atualizarCarta(req.params.id, req.body, req.usuario?.id);
         return res.status(200).json(carta);
     } catch (error) {
-        console.error('Erro ao atualizar carta:', error);
-        return res.status(500).json({ erro: 'Erro interno ao atualizar carta.' });
+        return responderComErro(res, error, 'Erro interno ao atualizar carta.');
     }
 };
 
 const marcarComoTrocada = async (req, res) => {
-    const { id } = req.params;
     try {
-        const carta = await cartaService.atualizarCarta(id, { status: 'trocada' });
-        if (!carta) {
-            return res.status(404).json({ erro: 'Carta não encontrada.' });
-        }
+        const carta = await cartaService.marcarComoTrocada(req.params.id, req.usuario?.id);
         return res.status(200).json(carta);
     } catch (error) {
-        console.error('Erro ao marcar carta como trocada:', error);
-        return res.status(500).json({ erro: 'Erro interno ao atualizar status da carta.' });
+        return responderComErro(res, error, 'Erro interno ao atualizar status da carta.');
+    }
+};
+
+const buscarCartasExternas = async (req, res) => {
+    try {
+        const { nome = '' } = req.query;
+        const resultados = await pokemonApiService.buscarCartasNaApiExterna(String(nome));
+        return res.status(200).json({ data: resultados });
+    } catch (error) {
+        return responderComErro(res, error, 'Não foi possível consultar o catálogo externo no momento.');
     }
 };
 
 const removerCarta = async (req, res) => {
-    const { id } = req.params;
     try {
-        const carta = await cartaService.removerCarta(id);
-        if (!carta) {
-            return res.status(404).json({ erro: 'Carta não encontrada.' });
-        }
+        await cartaService.removerCarta(req.params.id, req.usuario?.id);
         return res.status(200).json({ message: 'Carta removida com sucesso.' });
     } catch (error) {
-        console.error('Erro ao remover carta:', error);
-        return res.status(500).json({ erro: 'Erro interno ao remover carta.' });
+        return responderComErro(res, error, 'Erro interno ao remover carta.');
     }
 };
 
 module.exports = {
+    listarOpcoes,
     buscarCartas,
     buscarMinhasCartas,
     buscarCartaPorId,
     criarCarta,
     atualizarCarta,
     marcarComoTrocada,
-    removerCarta
+    removerCarta,
+    buscarCartasExternas
 };
