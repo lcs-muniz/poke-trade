@@ -6,7 +6,7 @@ export default function Login() {
             <div className='empty-state'>
                 <h2>Entrar</h2>
                 <p>Login em breve.</p>
-                <Link to="/">Voltar para a vitrine</Link>
+                <Link to="/">Voltar para o início</Link>
             </div>
         </main>    
             

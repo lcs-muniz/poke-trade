@@ -1,3 +1,4 @@
+import { NavLink } from 'react-router-dom';
 export default function Navbar({ usuario, onAnunciar, onEntrar, onSair }) {
   return (
     <nav className="navbar">
@@ -5,6 +6,11 @@ export default function Navbar({ usuario, onAnunciar, onEntrar, onSair }) {
         <span className="pokeball-dot" />
         PokéTrade
       </div>
+
+      <div className="nav-links">
+        <NavLink to="/" end>Início</NavLink>
+        <NavLink to="/login">Login</NavLink>
+        </div>    
 
       <div className="nav-actions">
         <button className="btn btn-primary" onClick={onAnunciar}>
