@@ -4,13 +4,13 @@ import { useState, useEffect } from 'react';
 import api from './services/api';
 import { buscarCartasPorNome } from './services/pokemonTcgService';
 import './App.css';
-import Navbar from './components/Navbar';
+import { useOutletContext } from 'react-router-dom';
+
 
 const ESTADOS = ['Todas', 'Nova', 'Quase Nova', 'Jogada', 'Danificada'];
 
 export default function App() {
-  // Sessão provisória (até o Google Login ser conectado)
-  const [usuario, setUsuario] = useState(null);
+  const { usuario, modalAnunciarAberto, setModalAnunciarAberto } = useOutletContext();
 
   // Dados da vitrine
   const [cartas, setCartas] = useState([]);
@@ -18,8 +18,7 @@ export default function App() {
   const [filtroEstado, setFiltroEstado] = useState('Todas');
   const [erroApi, setErroApi] = useState('');
 
-  // Controle dos Modais
-  const [modalAnunciarAberto, setModalAnunciarAberto] = useState(false);
+ 
   const [cartaDetalhes, setCartaDetalhes] = useState(null);
 
   // Estados do formulário de anúncio
@@ -57,14 +56,6 @@ export default function App() {
     if (estado === 'Quase Nova') return 'badge badge-quase';
     if (estado === 'Jogada') return 'badge badge-jogada';
     return 'badge badge-danificada';
-  };
-
-  const abrirModalAnunciar = () => {
-    if (!usuario) {
-      alert('Clique em "Entrar (Teste)" no topo direito para simular um treinador logado.');
-      return;
-    }
-    setModalAnunciarAberto(true);
   };
 
   const handleBuscarTcg = async (e) => {
@@ -116,13 +107,7 @@ export default function App() {
 
   return (
     <div>
-      {/* 1. NAVBAR */}
-      <Navbar
-        usuario={usuario}
-        onAnunciar={abrirModalAnunciar}
-        onEntrar={() => setUsuario({ id: 1, nome: 'PokeGenio (ID 1)', contato: '41999999999' })}
-        onSair={() => setUsuario(null)}
-      />
+      
 
       {/* 2. HERO BANNER */}
       <header className="hero">
