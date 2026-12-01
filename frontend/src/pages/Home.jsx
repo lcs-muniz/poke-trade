@@ -1,15 +1,14 @@
 // front vibe code pra teste de tela
 
 import { useState, useEffect } from 'react';
-import api from './services/api';
-import { buscarCartasPorNome } from './services/pokemonTcgService';
-import './App.css';
+import api from '../services/api';
+import { buscarCartasPorNome } from '../services/pokemonTcgService';
 import { useOutletContext } from 'react-router-dom';
 
 
 const ESTADOS = ['Todas', 'Nova', 'Quase Nova', 'Jogada', 'Danificada'];
 
-export default function App() {
+export default function Home() {
   const { usuario, modalAnunciarAberto, setModalAnunciarAberto } = useOutletContext();
 
   // Dados da vitrine
