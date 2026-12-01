@@ -1,5 +1,3 @@
-// front vibe code pra teste de tela
-
 import { useState, useEffect } from 'react';
 import api from '../services/api';
 import { buscarCartasPorNome } from '../services/pokemonTcgService';
@@ -65,6 +63,7 @@ export default function Home() {
       const lista = await buscarCartasPorNome(buscaTcg, 8);
       setResultadosTcg(lista);
     } catch (err) {
+      console.error(err);
       alert('Erro ao buscar cartas na Pokémon TCG API.');
     } finally {
       setBuscandoTcg(false);
@@ -91,7 +90,9 @@ export default function Home() {
       setBuscaTcg('');
       carregarCartas();
     } catch (err) {
+      console.error(err);
       alert('Erro ao publicar anúncio. Confirme se existe um usuário com ID 1 no banco.');
+
     }
   };
 
