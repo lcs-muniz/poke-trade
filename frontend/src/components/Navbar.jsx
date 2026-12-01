@@ -10,6 +10,7 @@ export default function Navbar({ usuario, onAnunciar, onEntrar, onSair }) {
       <div className="nav-links">
         <NavLink to="/" end>Início</NavLink>
         <NavLink to="/login">Login</NavLink>
+        <NavLink to="/perfil">Perfil</NavLink>
         </div>    
 
       <div className="nav-actions">
