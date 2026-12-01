@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import api from './services/api';
 import { buscarCartasPorNome } from './services/pokemonTcgService';
 import './App.css';
+import Navbar from './components/Navbar';
 
 const ESTADOS = ['Todas', 'Nova', 'Quase Nova', 'Jogada', 'Danificada'];
 
@@ -116,37 +117,12 @@ export default function App() {
   return (
     <div>
       {/* 1. NAVBAR */}
-      <nav className="navbar">
-        <div className="brand">
-          <span className="pokeball-dot" />
-          PokéTrade
-        </div>
-
-        <div className="nav-actions">
-          <button className="btn btn-primary" onClick={abrirModalAnunciar}>
-            + Anunciar Carta
-          </button>
-
-          {usuario ? (
-            <div className="user-pill">
-              <span>{usuario.nome}</span>
-              <button
-                onClick={() => setUsuario(null)}
-                style={{ background: 'none', border: 'none', color: '#f87171', cursor: 'pointer', fontWeight: 700 }}
-              >
-                Sair
-              </button>
-            </div>
-          ) : (
-            <button
-              className="btn btn-outline"
-              onClick={() => setUsuario({ id: 1, nome: 'Ash (ID 1)', contato: '41999999999' })}
-            >
-              Entrar (Teste)
-            </button>
-          )}
-        </div>
-      </nav>
+      <Navbar
+        usuario={usuario}
+        onAnunciar={abrirModalAnunciar}
+        onEntrar={() => setUsuario({ id: 1, nome: 'PokeGenio (ID 1)', contato: '41999999999' })}
+        onSair={() => setUsuario(null)}
+      />
 
       {/* 2. HERO BANNER */}
       <header className="hero">
