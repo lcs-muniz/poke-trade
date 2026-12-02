@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const cartaController = require('../controllers/cartaController');
 const { autenticar } = require('../middlewares/authMiddleware');
+const { uploadMidias } = require('../middlewares/uploadMiddleware');
 
 /**
  * @openapi
@@ -198,7 +199,7 @@ router.get('/:id', cartaController.buscarCartaPorId);
  *       404:
  *         description: Carta não encontrada no catálogo externo
  */
-router.post('/', autenticar, cartaController.criarCarta);
+router.post('/', autenticar, uploadMidias, cartaController.criarCarta);
 
 /**
  * @openapi

@@ -39,6 +39,11 @@ Carta.init(
       type: DataTypes.STRING,
       allowNull: true
     },
+    midias: {
+      type: DataTypes.JSON,
+      allowNull: true,
+      defaultValue: []
+    },
     estado: {
       type: DataTypes.ENUM(...ESTADOS_CARTA),
       allowNull: false,
