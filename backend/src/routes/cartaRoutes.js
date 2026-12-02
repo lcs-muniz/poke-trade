@@ -148,6 +148,8 @@ router.get('/minhas', autenticar, cartaController.buscarMinhasCartas);
  */
 router.get('/buscar-externa', cartaController.buscarCartasExternas);
 
+router.get('/imagem-externa', cartaController.proxyImagemExterna);
+
 /**
  * @openapi
  * /cartas/{id}:

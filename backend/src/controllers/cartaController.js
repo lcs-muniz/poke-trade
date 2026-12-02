@@ -81,6 +81,35 @@ const buscarCartasExternas = async (req, res) => {
     }
 };
 
+const proxyImagemExterna = async (req, res) => {
+    try {
+        const { url } = req.query;
+        if (!url || !String(url).startsWith('https://api.pokewallet.io/images/')) {
+            return res.status(400).json({ erro: 'URL de imagem inválida.' });
+        }
+
+        const resposta = await fetch(url, {
+            headers: {
+                'X-API-Key': process.env.POKEWALLET_API_KEY || ''
+            }
+        });
+
+        if (!resposta.ok) {
+            return res.status(resposta.status).end();
+        }
+
+        const contentType = resposta.headers.get('content-type') || 'image/png';
+        const buffer = Buffer.from(await resposta.arrayBuffer());
+
+        res.setHeader('Content-Type', contentType);
+        res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+        res.setHeader('Cache-Control', 'public, max-age=86400');
+        return res.send(buffer);
+    } catch {
+        return res.status(502).end();
+    }
+};
+
 const removerCarta = async (req, res) => {
     try {
         await cartaService.removerCarta(req.params.id, req.usuario?.id);
@@ -99,5 +128,6 @@ module.exports = {
     atualizarCarta,
     marcarComoTrocada,
     removerCarta,
-    buscarCartasExternas
+    buscarCartasExternas,
+    proxyImagemExterna
 };

@@ -83,7 +83,7 @@ const buscarCartasNaApiExterna = async (termoBusca) => {
     if (emCache) return emCache;
 
     const timeoutMs = Number(process.env.POKEMON_API_TIMEOUT) || 5000;
-    const url = `${POKEWALLET_BASE_URL}/search?q=${encodeURIComponent(termoLimpo)}&limit=10`;
+    const url = `${POKEWALLET_BASE_URL}/search?q=${encodeURIComponent(termoLimpo)}&limit=50`;
 
     let resposta;
     try {
