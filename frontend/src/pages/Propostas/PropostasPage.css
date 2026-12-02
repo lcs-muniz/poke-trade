@@ -1,0 +1,136 @@
+.pt-propostas-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.pt-propostas-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.pt-propostas-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pt-proposta-card {
+  background: var(--pt-surface);
+  border: 1px solid var(--pt-border);
+  border-radius: 16px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.pt-proposta-cards-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.pt-proposta-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--pt-bg);
+  border: 1px solid var(--pt-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  min-width: 220px;
+}
+
+.pt-proposta-thumb {
+  position: relative;
+  width: 48px;
+  height: 66px;
+  border-radius: 7px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #090d16;
+}
+
+.pt-proposta-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pt-proposta-exchange-icon {
+  color: #5eead4;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.pt-proposta-meta {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--pt-text-muted);
+}
+
+.pt-proposta-msg {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--pt-bg);
+  border-left: 3px solid var(--pt-teal);
+  font-size: 0.82rem;
+  color: var(--pt-text);
+}
+
+.pt-status-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.pt-status-pendente {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.pt-status-aceita {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.pt-status-recusada,
+.pt-status-cancelada {
+  background: rgba(244, 63, 94, 0.14);
+  color: #fda4af;
+  border: 1px solid rgba(244, 63, 94, 0.32);
+}
+
+.pt-proposta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 155px;
+}
+
+@media (max-width: 780px) {
+  .pt-proposta-card {
+    grid-template-columns: 1fr;
+  }
+  .pt-proposta-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
