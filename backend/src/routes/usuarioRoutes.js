@@ -12,7 +12,7 @@ const { autenticar } = require('../middlewares/authMiddleware');
  *       enum: ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO']
  *     CriarUsuarioInput:
  *       type: object
- *       required: [nome, email]
+ *       required: [nome, email, senha]
  *       properties:
  *         nome:
  *           type: string
@@ -31,9 +31,6 @@ const { autenticar } = require('../middlewares/authMiddleware');
  *         contato:
  *           type: string
  *           example: "41999999999"
- *         google_id:
- *           type: string
- *           example: "10987654321"
  *     AtualizarUsuarioInput:
  *       type: object
  *       properties:
