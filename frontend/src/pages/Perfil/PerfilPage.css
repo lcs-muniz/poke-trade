@@ -1,0 +1,110 @@
+.pt-perfil-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.pt-trainer-card {
+  background: var(--pt-surface);
+  border: 1px solid var(--pt-border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.pt-trainer-banner {
+  height: 92px;
+  background: linear-gradient(120deg, #312e81, #0d9488);
+  position: relative;
+}
+
+.pt-trainer-body {
+  padding: 0 22px 22px;
+  position: relative;
+}
+
+.pt-trainer-avatar-lg {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--pt-teal), var(--pt-cyan));
+  color: #061018;
+  font-size: 1.65rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid var(--pt-surface);
+  margin-top: -34px;
+  margin-bottom: 12px;
+}
+
+.pt-trainer-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.pt-stat-box {
+  background: var(--pt-bg);
+  border: 1px solid var(--pt-border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.pt-stat-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #5eead4;
+}
+
+.pt-stat-label {
+  font-size: 0.72rem;
+  color: var(--pt-text-muted);
+  margin-top: 2px;
+}
+
+.pt-progress-wrap {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--pt-border);
+}
+
+.pt-progress-bar {
+  height: 7px;
+  background: var(--pt-bg);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.pt-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pt-teal), var(--pt-emerald));
+  transition: width 0.25s ease;
+}
+
+.pt-perfil-panel {
+  background: var(--pt-surface);
+  border: 1px solid var(--pt-border);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.pt-danger-zone {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--pt-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .pt-perfil-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,121 @@
+.pt-auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 20% 20%, rgba(20, 184, 166, 0.14), transparent 45%),
+              radial-gradient(circle at 80% 80%, rgba(79, 70, 229, 0.16), transparent 45%),
+              var(--pt-bg);
+}
+
+.pt-auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--pt-surface);
+  border: 1px solid var(--pt-border);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+}
+
+.pt-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.12);
+  border: 1px solid rgba(20, 184, 166, 0.3);
+  color: #5eead4;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.pt-prism-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pt-teal);
+}
+
+.pt-auth-header {
+  margin-bottom: 18px;
+}
+
+.pt-auth-header h1 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.pt-auth-header p {
+  font-size: 0.84rem;
+  color: var(--pt-text-muted);
+  line-height: 1.45;
+}
+
+.pt-google-btn {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.pt-google-btn:hover {
+  background: #e2e8f0;
+  transform: translateY(-1px);
+}
+
+.pt-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+  color: var(--pt-text-soft);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pt-auth-divider::before,
+.pt-auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--pt-border);
+}
+
+.pt-auth-footer {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.pt-link-btn {
+  background: none;
+  border: none;
+  color: #5eead4;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pt-back-link {
+  color: var(--pt-text-muted);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
