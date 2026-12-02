@@ -14,6 +14,11 @@ export const authService = {
     }
   },
 
+  async loginGoogle(credential) {
+    const res = await api.post('/auth/google', { credential });
+    return res.data;
+  },
+
   async cadastrar(dadosUsuario) {
     const res = await api.post('/usuarios', dadosUsuario);
     return res.data;

@@ -10,7 +10,8 @@ export const sanitizarUsuarioParaSessao = (usuario) => {
     email: String(usuario.email || '').trim(),
     cidade: usuario.cidade ? String(usuario.cidade).trim() : '',
     estado_uf: usuario.estado_uf ? String(usuario.estado_uf).trim().toUpperCase() : '',
-    contato: usuario.contato ? String(usuario.contato).trim() : ''
+    contato: usuario.contato ? String(usuario.contato).trim() : '',
+    foto: sanitizarUrlImagem(usuario.foto)
   };
 };
 

@@ -74,8 +74,17 @@ export default function AppLayout() {
             {autenticado && usuario ? (
               <div className="pt-user-chip">
                 <Link to="/perfil" className="pt-user-profile-link" title="Ir para o Perfil">
-                  <div className="pt-user-avatar">
-                    {usuario.nome?.charAt(0).toUpperCase() || 'T'}
+                  <div className="pt-user-avatar" style={{ overflow: 'hidden' }}>
+                    {usuario.foto ? (
+                      <img
+                        src={usuario.foto}
+                        alt={usuario.nome}
+                        referrerPolicy="no-referrer"
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      />
+                    ) : (
+                      usuario.nome?.charAt(0).toUpperCase() || 'T'
+                    )}
                   </div>
                   <span>{usuario.nome}</span>
                   {usuario.estado_uf && <span className="pt-uf-badge">• {usuario.estado_uf}</span>}
