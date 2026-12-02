@@ -5,6 +5,7 @@ const swaggerUi = require('swagger-ui-express');
 const swaggerSpec = require('./config/swagger');
 const { sequelize, conectarBanco } = require('./instances/mysql');
 const routes = require('./routes/routes');
+const { errorHandler } = require('./middlewares/errorHandler');
 
 require('./models/Usuario');
 require('./models/Carta');
@@ -27,10 +28,12 @@ app.use((req, res) => {
   });
 });
 
+app.use(errorHandler);
+
 const PORT = process.env.PORT || 3000;
 
 conectarBanco().then(async () => {
-  await sequelize.sync({ alter: true });
+  // await sequelize.sync({ alter: true });
   app.listen(PORT, () => {
     console.log(`Servidor rodando em http://localhost:${PORT}`);
     console.log(`Documentação Swagger em http://localhost:${PORT}/docs`);
