@@ -1,0 +1,40 @@
+.pt-colecao-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.pt-colecao-header h1 {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.pt-colecao-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.pt-colecao-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.pt-colecao-card {
+  background: var(--pt-surface);
+  border: 1px solid var(--pt-border);
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pt-colecao-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
