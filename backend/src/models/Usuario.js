@@ -32,7 +32,8 @@ Usuario.init(
         },
         google_id: {
             type: DataTypes.STRING,
-            allowNull: true
+            allowNull: true,
+            unique: true
         },
         contato: {
             type: DataTypes.STRING,
