@@ -31,8 +31,9 @@ npm install
 cp .env.example .env
 # Preencha as variáveis de ambiente no arquivo backend/.env
 
-# Cria o banco de dados no MySQL (caso ainda não exista)
+# Cria o banco de dados no MySQL e Migrations:
 npx sequelize-cli db:create
+npx sequelize-cli db:migrate
 
 # Inicia o servidor
 npm start
