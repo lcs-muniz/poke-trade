@@ -1,0 +1,227 @@
+.pt-layout {
+  display: flex;
+  min-height: 100vh;
+  background: radial-gradient(circle at 80% 0%, rgba(79, 70, 229, 0.12), transparent 45%),
+              radial-gradient(circle at 15% 100%, rgba(20, 184, 166, 0.08), transparent 40%),
+              var(--pt-bg);
+}
+
+.pt-rail {
+  width: var(--pt-rail-width);
+  background: var(--pt-surface);
+  border-right: 1px solid var(--pt-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 8px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+}
+
+.pt-rail-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--pt-teal), var(--pt-indigo));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(20, 184, 166, 0.28);
+  margin-bottom: 20px;
+  text-decoration: none;
+}
+
+.pt-rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  flex: 1;
+}
+
+.pt-rail-item {
+  text-decoration: none;
+  border: 1px solid transparent;
+  color: var(--pt-text-muted);
+  border-radius: 12px;
+  padding: 10px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.18s ease;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.pt-rail-item:hover {
+  background: var(--pt-surface-2);
+  color: var(--pt-text);
+}
+
+.pt-rail-item.active {
+  background: rgba(20, 184, 166, 0.14);
+  border-color: rgba(20, 184, 166, 0.35);
+  color: #5eead4;
+}
+
+.pt-main {
+  margin-left: var(--pt-rail-width);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.pt-topbar {
+  height: var(--pt-topbar-height);
+  background: rgba(19, 26, 43, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--pt-border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.pt-topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.pt-topbar-brand h1 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #f8fafc, #5eead4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.pt-version-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(79, 70, 229, 0.22);
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  color: #c7d2fe;
+}
+
+.pt-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pt-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--pt-surface-2);
+  border: 1px solid var(--pt-border);
+  color: var(--pt-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  text-decoration: none;
+  transition: 0.15s ease;
+}
+
+.pt-icon-btn:hover {
+  border-color: var(--pt-border-strong);
+  color: var(--pt-text);
+}
+
+.pt-notif-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pt-amber);
+  position: absolute;
+  top: 7px;
+  right: 7px;
+}
+
+.pt-user-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--pt-surface-2);
+  border: 1px solid var(--pt-border);
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.pt-user-profile-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--pt-text);
+  text-decoration: none;
+}
+
+.pt-user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pt-teal), var(--pt-cyan));
+  color: #0b0f1a;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+}
+
+.pt-uf-badge {
+  color: #5eead4;
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+
+.pt-logout-btn {
+  background: none;
+  border: none;
+  color: #fda4af;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.78rem;
+  margin-left: 6px;
+  padding-left: 8px;
+  border-left: 1px solid var(--pt-border);
+}
+
+.pt-logout-btn:hover {
+  color: #fb7185;
+}
+
+.pt-page-container {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px 48px;
+}
+
+@media (max-width: 640px) {
+  .pt-rail {
+    width: 62px;
+  }
+  .pt-main {
+    margin-left: 62px;
+  }
+  .pt-page-container {
+    padding: 16px 14px 36px;
+  }
+}
