@@ -16,8 +16,8 @@ const authController = require('../controllers/authController');
  *             type: object
  *             required: [email, senha]
  *             properties:
- *               email: { type: string, example: "ash@poketrade.com" }
- *               senha: { type: string, example: "123456" }
+ *               email: { type: string, example: "japa@genius.com" }
+ *               senha: { type: string, example: "kawata123" }
  *     responses:
  *       200:
  *         description: Login realizado com sucesso
