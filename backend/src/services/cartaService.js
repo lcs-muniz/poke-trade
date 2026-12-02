@@ -4,7 +4,13 @@ const Usuario = require('../models/Usuario');
 const pokemonApiService = require('./pokemonApiService');
 const AppError = require('../utils/AppError');
 
-const ATRIBUTOS_PUBLICOS_USUARIO = ['id', 'nome', 'contato', 'cidade', 'estado_uf'];
+const STATUS_CARTA = Carta.STATUS || {
+    DISPONIVEL: 'disponivel',
+    TROCADA: 'trocada'
+};
+
+const ATRIBUTOS_PUBLICOS_USUARIO = ['id', 'nome', 'cidade', 'estado_uf'];
+
 const CAMPOS_EDITAVEIS_CARTA = [
     'estado',
     'preco_referencia',
@@ -21,8 +27,19 @@ const normalizarValorOpcional = (valor) => {
     return valor;
 };
 
+const filtrarCamposEditaveis = (dadosAtualizados = {}) => {
+    return CAMPOS_EDITAVEIS_CARTA.reduce((acc, campo) => {
+        const valor = dadosAtualizados[campo];
+        const stringVazia = typeof valor === 'string' && valor.trim() === '';
+        if (valor !== undefined && !stringVazia) {
+            acc[campo] = valor;
+        }
+        return acc;
+    }, {});
+};
+
 const construirFiltrosBusca = ({ nome, estado, cidade, uf, tipo_negociacao }) => {
-    const where = { status: 'disponivel' };
+    const where = { status: STATUS_CARTA.DISPONIVEL };
     const whereUsuario = {};
 
     if (nome) where.nome_carta = { [Op.like]: `%${nome.trim()}%` };
@@ -157,13 +174,7 @@ const criarCarta = async (dados) => {
 };
 
 const atualizarCarta = async (id, dadosAtualizados, usuarioIdAutorizado = null) => {
-    const dadosLimpos = {};
-    for (const campo of CAMPOS_EDITAVEIS_CARTA) {
-        const valor = dadosAtualizados[campo];
-        if (valor !== undefined && !(typeof valor === 'string' && valor.trim() === '')) {
-            dadosLimpos[campo] = valor;
-        }
-    }
+    const dadosLimpos = filtrarCamposEditaveis(dadosAtualizados);
 
     validarRegrasNegocioCarta(dadosLimpos, false);
     const carta = await buscarRegistroOuFalhar(id, usuarioIdAutorizado);
@@ -173,7 +184,7 @@ const atualizarCarta = async (id, dadosAtualizados, usuarioIdAutorizado = null) 
 };
 
 const marcarComoTrocada = async (id, usuarioIdAutorizado = null) => {
-    return await atualizarCarta(id, { status: 'trocada' }, usuarioIdAutorizado);
+    return await atualizarCarta(id, { status: STATUS_CARTA.TROCADA }, usuarioIdAutorizado);
 };
 
 const removerCarta = async (id, usuarioIdAutorizado = null) => {
