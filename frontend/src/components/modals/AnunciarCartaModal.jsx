@@ -134,16 +134,19 @@ export default function AnunciarCartaModal({ aberto, opcoes, onFechar, onPublica
     setPublicando(true);
 
     try {
-      await cartaService.criarAnuncio({
-        api_carta_id: cartaEscolhida.api_carta_id,
-        nome_carta: cartaEscolhida.nome_carta,
-        colecao: cartaEscolhida.colecao,
-        imagem_oficial_url: cartaEscolhida.imagem_oficial_url,
-        estado: form.estado,
-        preco_referencia: form.preco_referencia !== '' ? Number(form.preco_referencia) : undefined,
-        tipo_negociacao: form.tipo_negociacao,
-        carta_desejada: form.tipo_negociacao !== 'venda' ? form.carta_desejada.trim() : undefined
-      });
+      await cartaService.criarAnuncio(
+        {
+          api_carta_id: cartaEscolhida.api_carta_id,
+          nome_carta: cartaEscolhida.nome_carta,
+          colecao: cartaEscolhida.colecao,
+          imagem_oficial_url: cartaEscolhida.imagem_oficial_url,
+          estado: form.estado,
+          preco_referencia: form.preco_referencia !== '' ? Number(form.preco_referencia) : undefined,
+          tipo_negociacao: form.tipo_negociacao,
+          carta_desejada: form.tipo_negociacao !== 'venda' ? form.carta_desejada.trim() : undefined
+        },
+        midiasAnexadas.map((m) => m.file)
+      );
 
       midiasAnexadas.forEach((m) => URL.revokeObjectURL(m.previewUrl));
       setMidiasAnexadas([]);

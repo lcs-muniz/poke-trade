@@ -24,20 +24,27 @@ export default function DetalhesCartaModal({ carta, onFechar, onPropostaEnviada 
   const { listaMidias, apenasCatalogo } = useMemo(() => {
     if (!carta) return { listaMidias: [], apenasCatalogo: false };
     const reais = [];
-
-    if (carta.foto_real_url) {
-      reais.push({ url: carta.foto_real_url, tipo: 'imagem', rotulo: `${carta.nome_carta} (Foto Real)` });
-    }
+    const urlsAdicionadas = new Set();
 
     if (Array.isArray(carta.midias)) {
       carta.midias.forEach((m, idx) => {
-        if (m?.url) {
+        if (m?.url && !urlsAdicionadas.has(m.url)) {
+          urlsAdicionadas.add(m.url);
           reais.push({
             url: m.url,
             tipo: m.tipo === 'video' ? 'video' : 'imagem',
             rotulo: `${carta.nome_carta} (${m.tipo === 'video' ? 'Vídeo' : `Foto Real ${idx + 1}`})`
           });
         }
+      });
+    }
+
+    if (carta.foto_real_url && !urlsAdicionadas.has(carta.foto_real_url)) {
+      urlsAdicionadas.add(carta.foto_real_url);
+      reais.unshift({
+        url: carta.foto_real_url,
+        tipo: 'imagem',
+        rotulo: `${carta.nome_carta} (Foto Real)`
       });
     }
 

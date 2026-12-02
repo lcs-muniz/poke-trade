@@ -41,7 +41,24 @@ export const cartaService = {
     return Array.isArray(lista) ? lista : [];
   },
 
-  async criarAnuncio(payload) {
+  async criarAnuncio(payload, arquivos = []) {
+    if (arquivos.length > 0) {
+      const formData = new FormData();
+
+      Object.entries(payload).forEach(([chave, valor]) => {
+        if (valor !== undefined && valor !== null && valor !== '') {
+          formData.append(chave, String(valor));
+        }
+      });
+
+      arquivos.forEach((file) => {
+        formData.append('midias', file);
+      });
+
+      const res = await api.post('/cartas', formData, { timeout: 60000 });
+      return res.data;
+    }
+
     const res = await api.post('/cartas', payload);
     return res.data;
   },
